@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>苏州塑料挤出机行业 Top 53</title>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', sans-serif; background: #f3f4f6; color: #1f2937; line-height: 1.6; }
+a { color: inherit; text-decoration: none; }
+
+/* Hero */
+.hero { background: linear-gradient(135deg, #5B21B6 0%, #7C3AED 50%, #A78BFA 100%); color: #fff; padding: 60px 24px 48px; text-align: center; }
+.hero h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 8px; letter-spacing: 2px; }
+.hero .subtitle { font-size: 1rem; opacity: .88; margin-bottom: 28px; }
+.hero .stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 20px; }
+.hero .stat { display: flex; align-items: center; gap: 6px; font-size: .95rem; font-weight: 600; }
+.hero .stat .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.hero .extra { font-size: .85rem; opacity: .75; }
+
+/* Sticky Nav */
+.nav { position: sticky; top: 0; z-index: 100; background: #fff; border-bottom: 1px solid #e5e7eb; box-shadow: 0 1px 4px rgba(0,0,0,.06); display: flex; align-items: center; justify-content: space-between; padding: 0 24px; height: 52px; }
+.nav .filters { display: flex; gap: 4px; align-items: center; }
+.nav .filter-btn { display: flex; align-items: center; gap: 5px; padding: 6px 14px; border: none; background: none; font-size: .85rem; cursor: pointer; border-bottom: 3px solid transparent; transition: all .2s; font-family: inherit; color: #374151; }
+.nav .filter-btn .dot { width: 8px; height: 8px; border-radius: 50%; }
+.nav .filter-btn.active { font-weight: 700; }
+.nav .anchors { display: flex; gap: 18px; }
+.nav .anchors a { font-size: .85rem; color: #6b7280; padding: 4px 0; border-bottom: 2px solid transparent; transition: all .2s; }
+.nav .anchors a.active { color: #5B21B6; border-bottom-color: #5B21B6; font-weight: 600; }
+
+/* Search */
+.search-wrap { max-width: 1200px; margin: 20px auto 0; padding: 0 24px; }
+.search-wrap input { width: 100%; padding: 10px 18px; border: 1px solid #d1d5db; border-radius: 8px; font-size: .92rem; outline: none; transition: border-color .2s; }
+.search-wrap input:focus { border-color: #7C3AED; box-shadow: 0 0 0 3px rgba(124,58,237,.15); }
+
+/* Sections */
+.section { max-width: 1200px; margin: 0 auto; padding: 48px 24px; }
+.section-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; color: #111827; position: relative; padding-left: 14px; }
+.section-title::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; border-radius: 2px; background: linear-gradient(180deg, #7C3AED, #5B21B6); }
+
+/* Overview */
+.overview-text { font-size: .95rem; color: #4b5563; line-height: 1.8; margin-bottom: 28px; max-width: 900px; }
+.overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+.overview-card { background: #fff; border-radius: 10px; padding: 20px 18px; border-left: 4px solid; box-shadow: 0 1px 4px rgba(0,0,0,.06); transition: transform .2s; }
+.overview-card:hover { transform: translateY(-2px); }
+.overview-card .cat-name { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+.overview-card .cat-count { font-size: .8rem; margin-bottom: 8px; opacity: .7; }
+.overview-card .cat-rep { font-size: .82rem; color: #6b7280; margin-bottom: 6px; }
+.overview-card .cat-desc { font-size: .78rem; color: #9ca3af; line-height: 1.5; }
+
+/* Cards Grid */
+.cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+.card { background: #fff; border-radius: 10px; padding: 18px 18px 18px 22px; box-shadow: 0 1px 4px rgba(0,0,0,.06); position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 8px; transition: opacity .3s, transform .3s; }
+.card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; }
+.card:hover { transform: translateY(-2px); }
+.card .card-header { display: flex; align-items: flex-start; gap: 10px; }
+.card .num { min-width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: .75rem; font-weight: 700; flex-shrink: 0; }
+.card .name-wrap { flex: 1; }
+.card .name { font-size: .95rem; font-weight: 700; color: #1f2937; display: inline; }
+.card .name::after { content: ' ↗'; font-size: .75em; opacity: .5; }
+.card .cat-pill { display: inline-block; font-size: .7rem; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+.card .desc { font-size: .82rem; color: #6b7280; line-height: 1.6; }
+.card .loc { font-size: .75rem; color: #7C3AED; display: flex; align-items: center; gap: 4px; }
+.card .loc::before { content: '📍'; font-size: .7rem; }
+.card .tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+.card .tag { font-size: .68rem; padding: 1px 8px; border-radius: 4px; background: #f3f4f6; color: #6b7280; }
+.card.hidden { display: none; }
+
+/* Table */
+.table-wrap { overflow-x: auto; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: .85rem; }
+thead { position: sticky; top: 52px; z-index: 10; }
+th { background: #5B21B6; color: #fff; padding: 12px 14px; text-align: left; font-weight: 600; white-space: nowrap; }
+td { padding: 10px 14px; border-bottom: 1px solid #f3f4f6; }
+tr:nth-child(even) td { background: #f9fafb; }
+tr:hover td { background: #f5f3ff; }
+td .cat-tag { display: inline-block; font-size: .72rem; padding: 1px 8px; border-radius: 999px; font-weight: 600; }
+
+/* Back to top */
+.back-top { position: fixed; bottom: 32px; right: 32px; width: 44px; height: 44px; border-radius: 50%; background: #7C3AED; color: #fff; border: none; font-size: 1.2rem; cursor: pointer; box-shadow: 0 2px 8px rgba(124,58,237,.4); display: none; align-items: center; justify-content: center; transition: opacity .3s; z-index: 200; }
+.back-top.show { display: flex; }
+.back-top:hover { background: #5B21B6; }
+
+/* Footer */
+.footer { text-align: center; padding: 32px 24px; font-size: .82rem; color: #9ca3af; border-top: 1px solid #e5e7eb; margin-top: 48px; }
+
+/* Category colors - 挤出主机厂 */
+.card[data-cat="extruder"]::before { background: #7C3AED; }
+.card[data-cat="extruder"]:hover { box-shadow: 0 4px 16px rgba(124,58,237,.18); }
+.card[data-cat="extruder"] .num { background: #7C3AED; }
+.card[data-cat="extruder"] .cat-pill { background: #EDE9FE; color: #5B21B6; }
+
+/* Category colors - 橡胶线缆挤出 */
+.card[data-cat="rubber"]::before { background: #3B82F6; }
+.card[data-cat="rubber"]:hover { box-shadow: 0 4px 16px rgba(59,130,246,.18); }
+.card[data-cat="rubber"] .num { background: #3B82F6; }
+.card[data-cat="rubber"] .cat-pill { background: #DBEAFE; color: #1D4ED8; }
+
+/* Category colors - 回收造粒设备 */
+.card[data-cat="recycle"]::before { background: #22C55E; }
+.card[data-cat="recycle"]:hover { box-shadow: 0 4px 16px rgba(34,197,94,.18); }
+.card[data-cat="recycle"] .num { background: #22C55E; }
+.card[data-cat="recycle"] .cat-pill { background: #DCFCE7; color: #15803D; }
+
+/* Category colors - 配件与模具 */
+.card[data-cat="parts"]::before { background: #F59E0B; }
+.card[data-cat="parts"]:hover { box-shadow: 0 4px 16px rgba(245,158,11,.18); }
+.card[data-cat="parts"] .num { background: #F59E0B; }
+.card[data-cat="parts"] .cat-pill { background: #FEF3C7; color: #D97706; }
+
+/* Category colors - 制品加工 */
+.card[data-cat="products"]::before { background: #EF4444; }
+.card[data-cat="products"]:hover { box-shadow: 0 4px 16px rgba(239,68,68,.18); }
+.card[data-cat="products"] .num { background: #EF4444; }
+.card[data-cat="products"] .cat-pill { background: #FEE2E2; color: #DC2626; }
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 1.6rem; }
+  .nav { flex-direction: column; height: auto; padding: 8px 12px; gap: 6px; }
+  .nav .filters { flex-wrap: wrap; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .overview-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>苏州塑料挤出机行业 Top 53</h1>
+  <p class="subtitle">2025年度调研报告 | 覆盖苏州、昆山、张家港、常熟、太仓</p>
+  <div class="stats">
+    <span class="stat"><span class="dot" style="background:#7C3AED"></span>挤出主机厂 22家</span>
+    <span class="stat"><span class="dot" style="background:#3B82F6"></span>橡胶线缆 8家</span>
+    <span class="stat"><span class="dot" style="background:#22C55E"></span>回收造粒 8家</span>
+    <span class="stat"><span class="dot" style="background:#F59E0B"></span>配件模具 8家</span>
+    <span class="stat"><span class="dot" style="background:#EF4444"></span>制品加工 7家</span>
+  </div>
+  <div class="extra">53家调研企业 | 5大业务分类 | 5个覆盖区域 | 2026-05-19</div>
+</div>
+
+<!-- Sticky Nav -->
+<div class="nav" id="nav">
+  <div class="filters">
+    <button class="filter-btn active" data-filter="all" style="border-bottom-color:#5B21B6">全部</button>
+    <button class="filter-btn" data-filter="extruder"><span class="dot" style="background:#7C3AED"></span>挤出主机厂</button>
+    <button class="filter-btn" data-filter="rubber"><span class="dot" style="background:#3B82F6"></span>橡胶线缆</button>
+    <button class="filter-btn" data-filter="recycle"><span class="dot" style="background:#22C55E"></span>回收造粒</button>
+    <button class="filter-btn" data-filter="parts"><span class="dot" style="background:#F59E0B"></span>配件模具</button>
+    <button class="filter-btn" data-filter="products"><span class="dot" style="background:#EF4444"></span>制品加工</button>
+  </div>
+  <div class="anchors">
+    <a href="#overview" data-section="overview">行业概览</a>
+    <a href="#directory" data-section="directory">企业名录</a>
+    <a href="#summary" data-section="summary">汇总表</a>
+  </div>
+</div>
+
+<!-- 搜索 -->
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="搜索企业名称、描述、地区...">
+</div>
+
+<!-- 行业概览 -->
+<div class="section" id="overview">
+  <h2 class="section-title">行业概览</h2>
+  <p class="overview-text">张家港是中国塑料机械产业重要集聚地，苏州大市范围内塑料挤出机行业链条完整、企业密度极高。本次调研覆盖苏州市区、昆山市、张家港市、常熟市、太仓市五大区域，共收录53家代表性企业。行业呈现五大业务方向：挤出主机厂以22家居首，涵盖单螺杆/双螺杆挤出机、管材/型材/板材/片材挤出生产线，张家港聚集了华德、高盛、联泰、晨星、亿利、凯润等一大批挤出机制造企业；橡胶与线缆挤出8家，包括轮胎胎面挤出、橡胶密封条挤出及电线电缆挤出设备；回收造粒设备8家，涵盖废塑料清洗线、造粒机、破碎磨粉设备及整套回收再生方案；配件与模具8家，包括螺杆机筒、挤出模头、换网器、管材/型材模具等核心部件；制品加工企业7家，拥有自有挤出生产线从事管材、型材、薄膜、硅胶制品等终端产品生产。挤出机自动化控制（PLC、温控模块、变频器、在线监测）是亿维自动化PLC业务在塑料机械行业的重要切入点。</p>
+  <div class="overview-grid">
+    <div class="overview-card" style="border-left-color:#7C3AED">
+      <div class="cat-name" style="color:#5B21B6">挤出主机厂</div>
+      <div class="cat-count">22家企业</div>
+      <div class="cat-rep">金纬机械、张家港华德、高盛、联泰、晨星、亿利、凯润</div>
+      <div class="cat-desc">涵盖：单/双螺杆挤出机、管材/型材/板材/片材挤出生产线、流延膜/吹膜设备</div>
+    </div>
+    <div class="overview-card" style="border-left-color:#3B82F6">
+      <div class="cat-name" style="color:#1D4ED8">橡胶与线缆挤出</div>
+      <div class="cat-count">8家企业</div>
+      <div class="cat-rep">联亚智能（轮胎胎面）、中田机械（橡胶）、金顺电工（线缆）</div>
+      <div class="cat-desc">涵盖：轮胎胎面挤出、橡胶密封条挤出、硅胶挤出、电线电缆挤出生产线</div>
+    </div>
+    <div class="overview-card" style="border-left-color:#22C55E">
+      <div class="cat-name" style="color:#15803D">回收造粒设备</div>
+      <div class="cat-count">8家企业</div>
+      <div class="cat-rep">永志环保、旷科机械、宝塑环保、惠兴机械、普瑞塑胶</div>
+      <div class="cat-desc">涵盖：废塑料清洗线、造粒机、破碎磨粉设备、整套回收再生方案</div>
+    </div>
+    <div class="overview-card" style="border-left-color:#F59E0B">
+      <div class="cat-name" style="color:#D97706">配件与模具</div>
+      <div class="cat-count">8家企业</div>
+      <div class="cat-rep">中装机械（配件）、杰威尔（螺杆机筒）、斐乐（模头）、森尼尔（模具）</div>
+      <div class="cat-desc">涵盖：螺杆机筒、挤出模头、换网器、管材/型材模具、合金耐磨材料</div>
+    </div>
+    <div class="overview-card" style="border-left-color:#EF4444">
+      <div class="cat-name" style="color:#DC2626">制品加工企业</div>
+      <div class="cat-count">7家企业</div>
+      <div class="cat-rep">港阳科技（硅胶制品）、多家拥有自有挤出生产线的加工企业</div>
+      <div class="cat-desc">涵盖：管材/型材/薄膜挤出加工、硅胶制品、食品级/医用级塑料制品</div>
+    </div>
+  </div>
+</div>
+
+<!-- 企业名录 -->
+<div class="section" id="directory">
+  <h2 class="section-title">企业名录</h2>
+  <div class="cards-grid" id="cards">
+
+    <!-- ==================== 分类1：挤出主机厂（22家）==================== -->
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">1</span><div class="name-wrap"><a class="name" href="https://www.szjwell.cn/" target="_blank">苏州金纬机械制造有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">中国塑机工业协会副会长单位，专业制造塑料管道、片材、板材挤出生产线及螺杆机筒，具备年产各类挤出生产线200余条能力</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">挤出生产线</span><span class="tag">螺杆机筒</span><span class="tag">协会副会长</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">2</span><div class="name-wrap"><a class="name" href="https://www.szgwell.cn/" target="_blank">苏州金韦尔机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">高科技企业，专业制造塑料板材、片材、流延膜挤出生产线，技术人员占比超30%，年产各类挤出生产线200余条</div>
+      <div class="loc">太仓</div>
+      <div class="tags"><span class="tag">板材挤出</span><span class="tag">流延膜</span><span class="tag">片材生产线</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">3</span><div class="name-wrap"><a class="name" href="https://www.leistritz-china.cn/" target="_blank">莱斯特瑞兹机械（太仓）有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">德国莱斯特瑞茨集团子公司，专业生产高精度双螺杆挤出机，服务于塑料配混、制药、食品及化工行业</div>
+      <div class="loc">太仓</div>
+      <div class="tags"><span class="tag">双螺杆</span><span class="tag">德国技术</span><span class="tag">配混挤出</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">4</span><div class="name-wrap"><a class="name" href="https://www.chyuansu.com/" target="_blank">苏州源溯机械制造有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">坐落于太仓双凤工业区，致力于中高端塑料挤出成型设备研发制造，产品涵盖薄膜、片材、发泡板材生产线及特种膜设备</div>
+      <div class="loc">太仓</div>
+      <div class="tags"><span class="tag">薄膜生产线</span><span class="tag">发泡板材</span><span class="tag">特种膜</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">5</span><div class="name-wrap"><a class="name" href="https://cn.ksbonzer.com/" target="_blank">昆山邦泽塑料机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业从事塑料挤出设备设计制造，采用积木式结构设计，螺杆完全啮合，具有强大自清洁功能，适用于多种塑料加工</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">双螺杆</span><span class="tag">积木式结构</span><span class="tag">自清洁</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">6</span><div class="name-wrap"><a class="name" href="https://www.1subao.net/com/hczn005/homepage/" target="_blank">昆山辉弛智能装备有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业生产片材挤出机、板材挤出机、EVA汽车内饰板材挤出机等环保型机械设备，服务于汽车内饰及包装行业</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">片材挤出</span><span class="tag">EVA内饰</span><span class="tag">汽车应用</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">7</span><div class="name-wrap"><a class="name" href="https://kszjsljx1.gys.cn/" target="_blank">昆山市众捷塑料机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业设计制造挤出设备，拥有多年行业经验，产品包括各类塑料挤出生产线，广泛应用于管材、型材及片材加工</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">挤出生产线</span><span class="tag">多年经验</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">8</span><div class="name-wrap"><a class="name" href="https://www.wonplus.com.cn/" target="_blank">昆山加一精工机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">国内专业的塑料机械设备制造商，专业生产各种用途的单螺杆、双螺杆挤出机及管材、片材、板材挤出生产线</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">单螺杆</span><span class="tag">双螺杆</span><span class="tag">管材生产线</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">9</span><div class="name-wrap"><a class="name" href="https://qinxiangmach.com/" target="_blank">张家港市秦祥机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">挤出设备源头工厂，生产各类管材挤出生产线，产品应用于供水、燃气输送、农业灌溉等领域，远销海外</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">管材挤出</span><span class="tag">源头工厂</span><span class="tag">出口海外</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">10</span><div class="name-wrap"><a class="name" href="http://www.zjghdjx.com/" target="_blank">张家港市华德机械科技有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业制造系列单双螺杆挤出机、PP-R/PVC/HDPE管材机组、异型材成套挤出生产线及塑料机械辅机设备</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">单双螺杆</span><span class="tag">管材机组</span><span class="tag">辅机设备</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">11</span><div class="name-wrap"><a class="name" href="http://www.zjggsjx.com/" target="_blank">张家港市高盛机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业生产塑料挤出机成型设备，注重技术投入和产品开发，主要经营单双螺杆挤出机及成套挤出生产线设备</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">单双螺杆</span><span class="tag">挤出成型</span><span class="tag">成套产线</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">12</span><div class="name-wrap"><a class="name" href="http://www.ltsljx.com/" target="_blank">张家港市联泰机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">塑料机械定点生产企业，注重技术改造并引进国外先进技术，主要研制生产锥形双螺杆挤出机及单螺杆挤出机</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">锥形双螺杆</span><span class="tag">定点生产企业</span><span class="tag">国外技术</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">13</span><div class="name-wrap"><a class="name" href="http://www.cxsljx.com/" target="_blank">张家港市晨星机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业生产PVC管材生产线、PE管材生产线、波纹管生产线等塑料机械设备，以"树行业典范，创塑机精品"为目标</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">PVC管材</span><span class="tag">PE管材</span><span class="tag">波纹管</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">14</span><div class="name-wrap"><a class="name" href="https://yilihz.com.cn/" target="_blank">张家港市亿利机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">成立于1994年，中国专业的塑料机械设备制造商，致力于塑料挤出设备、混合设备、回收设备三大领域，产品销往80多国</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">挤出设备</span><span class="tag">混合设备</span><span class="tag">出口80国</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">15</span><div class="name-wrap"><a class="name" href="https://www.zjgkrjx.cn/" target="_blank">张家港市凯润机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专注于制造高品质塑料挤出设备，产品包括PE/PP/PVC管材挤出生产线、异型材生产线、WPC百叶窗墙板生产线等</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">PE管材</span><span class="tag">异型材</span><span class="tag">WPC墙板</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">16</span><div class="name-wrap"><a class="name" href="http://huaming.com.cn/" target="_blank">张家港华明机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业研制生产塑料机械设备，主要生产系列单双螺杆挤出机、铝塑复合管材、塑料管材异型材装饰板材片材造粒生产线</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">单双螺杆</span><span class="tag">铝塑复合管</span><span class="tag">造粒线</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">17</span><div class="name-wrap"><a class="name" href="https://www.zjg-gs.com/" target="_blank">张家港市港塑机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业制造管材、型材、片材生产设备及废旧塑料回收再生设备，成立于2002年，产品覆盖挤出主机的多个应用场景</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">管材设备</span><span class="tag">回收再生</span><span class="tag">2002年成立</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">18</span><div class="name-wrap"><a class="name" href="https://tech-send.com/" target="_blank">苏州通塑机械制造有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业生产波纹管、钢带缠绕管等排水管设备及大口径给水管挤出生产线，产品广泛应用于市政排水和给水管网</div>
+      <div class="loc">常熟</div>
+      <div class="tags"><span class="tag">波纹管</span><span class="tag">钢带缠绕管</span><span class="tag">给水管线</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">19</span><div class="name-wrap"><a class="name" href="http://www.csrhkj.com/" target="_blank">常熟市瑞辉机械制造有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">从事塑料挤出机行业30多年，前身为常熟市华盛塑料机械厂，技术积累深厚，专业制造各类塑料挤出成型设备</div>
+      <div class="loc">常熟</div>
+      <div class="tags"><span class="tag">30年经验</span><span class="tag">华盛机械厂</span><span class="tag">挤出成型</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">20</span><div class="name-wrap"><a class="name" href="https://jsszplastic.com/" target="_blank">轻工塑机（苏州）有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">原苏州轻工业电机总厂转制企业，全国较早生产塑料辅机的厂家，产品曾获轻工业部优质产品称号，历史积淀深厚</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">老牌塑机</span><span class="tag">轻工部优质</span><span class="tag">塑机辅机</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">21</span><div class="name-wrap"><a class="name" href="http://www.zjgxd.cn/" target="_blank">张家港市轩辕机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业研发生产塑料挤出设备和废旧塑料回收造粒设备，产品覆盖单双螺杆挤出机、造粒机、破碎磨粉机等，出口80多国</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">单双螺杆</span><span class="tag">回收造粒</span><span class="tag">出口80国</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">22</span><div class="name-wrap"><a class="name" href="https://www.znjjgc.cn/" target="_blank">张家港市帝达机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">致力于塑料挤出设备研究开发与制造，主营片板材生产线、喷丝地垫、木塑模板、打包带、蜂窝板、流延膜及多类型造粒机</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">片板材</span><span class="tag">木塑模板</span><span class="tag">流延膜</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">23</span><div class="name-wrap"><a class="name" href="" target="_blank">张家港奥罗德机械有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">专业从事塑料机械行业研究制造，主营单螺杆和双螺杆挤出机、PVC型材、门窗、地板挤出生产线等，具备整套生产方案交钥匙能力</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">单双螺杆</span><span class="tag">PVC型材</span><span class="tag">交钥匙工程</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">24</span><div class="name-wrap"><a class="name" href="https://www.enfplastic.com.cn/machines/extruder/110" target="_blank">张家港亿塑机械有限公司</a><br><span class="cat-pill">挤出辅机</span></div></div>
+      <div class="desc">专业生产塑机辅机、塑料挤出机及塑料造粒机，主营CPVC管材生产线、强破碎机、上料机、混合机等成套塑料机械</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">塑机辅机</span><span class="tag">CPVC管材</span><span class="tag">成套设备</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">25</span><div class="name-wrap"><a class="name" href="https://china.chinaaseantrade.com" target="_blank">张家港市威达机械有限公司</a><br><span class="cat-pill">挤出辅机</span></div></div>
+      <div class="desc">国内塑料机械骨干企业，吸收德意先进技术，专业制造塑料挤出异型材、管材、板材生产线、混合机组、破碎机、上料机及各种辅机</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">德意技术</span><span class="tag">骨干企业</span><span class="tag">挤出辅机</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">26</span><div class="name-wrap"><a class="name" href="http://www.xdplast.com/" target="_blank">张家港市鑫达塑料机械制造有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">成立于1997年，专业制造PVC发泡板生产线、SJ系列PE/PP/PPR挤出机等管材型材设备，具备完整机械加工和大型设备安装调试能力</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">PVC发泡板</span><span class="tag">1997年成立</span><span class="tag">PPR挤出</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">27</span><div class="name-wrap"><a class="name" href="https://www.gdsq.net/" target="_blank">苏州塑之源机械制造有限公司</a><br><span class="cat-pill">挤出主机厂</span></div></div>
+      <div class="desc">坐落于太仓双凤工业区，致力于中高端塑料挤出成型设备的研发制造，产品涵盖管材、型材及造粒等应用领域</div>
+      <div class="loc">太仓</div>
+      <div class="tags"><span class="tag">管材挤出</span><span class="tag">型材挤出</span><span class="tag">造粒设备</span></div>
+    </div>
+
+    <div class="card" data-cat="extruder">
+      <div class="card-header"><span class="num">28</span><div class="name-wrap"><a class="name" href="http://www.szjinshun.com/" target="_blank">苏州市金顺电工电缆机械厂</a><br><span class="cat-pill">线缆挤出</span></div></div>
+      <div class="desc">始创于1992年，专业生产电缆牵引机、挤出机生产线、皮线等电线电缆设备，产品覆盖电力电缆、通信电缆等领域</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">电缆牵引</span><span class="tag">挤出生产线</span><span class="tag">1992年成立</span></div>
+    </div>
+
+    <!-- ==================== 分类2：橡胶与线缆挤出（8家）==================== -->
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">29</span><div class="name-wrap"><a class="name" href="https://link-asia.cn/" target="_blank">联亚智能科技（苏州）有限公司</a><br><span class="cat-pill">橡胶挤出</span></div></div>
+      <div class="desc">专注高端轮胎智能化专用装备研发，生产轮胎胎面挤出生产线、冠带挤出覆胶生产线，服务于国内外大型轮胎制造企业</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">轮胎胎面</span><span class="tag">冠带挤出</span><span class="tag">高端装备</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">30</span><div class="name-wrap"><a class="name" href="http://www.nakata-eng.cn/" target="_blank">苏州中田机械有限公司</a><br><span class="cat-pill">橡胶挤出</span></div></div>
+      <div class="desc">日本中田工程株式会社海外工厂，传承百年橡胶挤出技术，专业生产橡胶挤出设备，广泛应用于轮胎、密封条等领域</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">日本技术</span><span class="tag">橡胶挤出</span><span class="tag">百年传承</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">31</span><div class="name-wrap"><a class="name" href="https://singcheer.cn/" target="_blank">江苏星基智能装备有限公司（星基智造）</a><br><span class="cat-pill">线缆挤出</span></div></div>
+      <div class="desc">专注于线缆行业各类挤出与包装生产线、AGV、MES/MOM等产品的研发制造销售，提供线缆挤出完整解决方案</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">线缆挤出</span><span class="tag">AGV</span><span class="tag">MES系统</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">32</span><div class="name-wrap"><a class="name" href="http://exliqu.com/" target="_blank">苏州港阳科技有限公司</a><br><span class="cat-pill">硅胶制品</span></div></div>
+      <div class="desc">拥有洁净挤出生产车间，专业生产食品级、医用级硅胶制品，通过ISO9001及IATF16949认证，产品应用于医疗、食品、电子</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">硅胶挤出</span><span class="tag">食品级</span><span class="tag">医用级</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">33</span><div class="name-wrap"><a class="name" href="http://jdlhyt.com/" target="_blank">玖德隆机械（昆山）有限公司</a><br><span class="cat-pill">橡胶/回收挤出</span></div></div>
+      <div class="desc">专业生产PET瓶片造粒机、塑料再生造粒机、废塑料回收造粒机及橡胶阻尼片挤出机、EVA汽车内饰挤出机</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">橡胶阻尼片</span><span class="tag">EVA内饰</span><span class="tag">再生造粒</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">34</span><div class="name-wrap"><a class="name" href="http://www.jpmplas.com/" target="_blank">苏州佳博精密机械制造有限公司</a><br><span class="cat-pill">精密挤出</span></div></div>
+      <div class="desc">专业制造XPE发泡生产线、PEEK棒材线、精密异型材及PC/PMMA/TPU等精密管材挤出设备，服务于高端制造领域</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">精密管材</span><span class="tag">XPE发泡</span><span class="tag">PEEK棒材</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">35</span><div class="name-wrap"><a class="name" href="" target="_blank">苏州恩特欣机械有限公司</a><br><span class="cat-pill">挤出辅机</span></div></div>
+      <div class="desc">专业生产成套塑料机械设备，主营真空粉末上料机、塑料挤出机、塑料磨粉机及各类塑料辅机设备，服务于挤出生产线配套</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">真空上料</span><span class="tag">塑料磨粉</span><span class="tag">挤出辅机</span></div>
+    </div>
+
+    <div class="card" data-cat="rubber">
+      <div class="card-header"><span class="num">36</span><div class="name-wrap"><a class="name" href="http://www.ntxmachinery.com/" target="_blank">苏州恩特欣机械有限公司</a><br><span class="cat-pill">线缆挤出</span></div></div>
+      <div class="desc">专业生产电线电缆挤出机生产线及相关配套设备，主营电缆挤出机、牵引机及挤出生产线控制系统</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">电缆挤出</span><span class="tag">牵引机</span><span class="tag">控制系统</span></div>
+    </div>
+
+    <!-- ==================== 分类3：回收造粒设备（8家）==================== -->
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">37</span><div class="name-wrap"><a class="name" href="http://www.yongzhimachine.cn/" target="_blank">苏州永志环保科技有限公司</a><br><span class="cat-pill">回收造粒</span></div></div>
+      <div class="desc">专精特新企业，专注废旧塑料回收再生设备，生产PP/PE薄膜清洗线、PET瓶片清洗线及造粒机，提供整厂回收方案</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">专精特新</span><span class="tag">薄膜清洗线</span><span class="tag">PET瓶片</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">38</span><div class="name-wrap"><a class="name" href="http://www.kuangkejx.com/" target="_blank">江苏旷科机械有限公司</a><br><span class="cat-pill">回收造粒</span></div></div>
+      <div class="desc">专注塑料回收与挤出设备研究制造25年，提供从清洗破碎到造粒再到挤出的一整套解决方案，服务于废塑料再生全产业链</div>
+      <div class="loc">常熟</div>
+      <div class="tags"><span class="tag">25年经验</span><span class="tag">整套方案</span><span class="tag">全产业链</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">39</span><div class="name-wrap"><a class="name" href="" target="_blank">苏州宝塑环保科技有限公司</a><br><span class="cat-pill">回收系统</span></div></div>
+      <div class="desc">专注废塑料回收处理系统成套设备研发制造，为30多个国家提供定制化解决方案和技术服务，产品涵盖破碎、清洗、造粒全流程</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">成套系统</span><span class="tag">定制方案</span><span class="tag">30国客户</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">40</span><div class="name-wrap"><a class="name" href="http://www.huixingjx.cn/" target="_blank">张家港市惠兴机械有限公司</a><br><span class="cat-pill">造粒设备</span></div></div>
+      <div class="desc">专业制造塑料造粒机全套设备，致力于固废资源回收利用，解决混合垃圾转化为资源难题，产品包括各类塑料再生造粒生产线</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">固废回收</span><span class="tag">造粒机</span><span class="tag">资源再生</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">41</span><div class="name-wrap"><a class="name" href="http://www.puruicn.com/" target="_blank">张家港市普瑞塑胶机械有限公司</a><br><span class="cat-pill">造粒设备</span></div></div>
+      <div class="desc">创建于2002年，国家高新技术企业，专业从事塑料造粒机和塑料回收清洗设备的研发生产，主营单双螺杆挤出机及薄膜回收造粒线</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">高新企业</span><span class="tag">薄膜回收</span><span class="tag">2002年成立</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">42</span><div class="name-wrap"><a class="name" href="https://zjgjmjx.cnpowder.com.cn" target="_blank">张家港市劲马机械有限公司</a><br><span class="cat-pill">辅机/破碎</span></div></div>
+      <div class="desc">专注PP/PE/PET薄膜清洗造粒挤出等周边塑料辅助设备，主营撕碎机、高速混合机、塑料磨粉机、破碎机、SRL-Z混合机组等</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">撕碎机</span><span class="tag">混合机组</span><span class="tag">磨粉机</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">43</span><div class="name-wrap"><a class="name" href="http://www.zjgsxd.cn/" target="_blank">张家港市塑信达机械有限公司</a><br><span class="cat-pill">高速挤出/破碎</span></div></div>
+      <div class="desc">成立于2021年，专注塑料加工专用设备研发制造，主营高速挤出设备、管材生产线、撕碎机、破碎机、混合机、无尘切割机等</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">2021年成立</span><span class="tag">高速挤出</span><span class="tag">无尘切割</span></div>
+    </div>
+
+    <div class="card" data-cat="recycle">
+      <div class="card-header"><span class="num">44</span><div class="name-wrap"><a class="name" href="http://www.cnfosita.com/" target="_blank">苏州富顺达科技有限公司</a><br><span class="cat-pill">管材/回收挤出</span></div></div>
+      <div class="desc">集研发制造销售于一体，主要产品有各类塑料管材挤出生产线、型材挤出生产线、硬管扩口机、清洗回收生产线，提供整厂方案</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">管材挤出</span><span class="tag">清洗回收</span><span class="tag">整厂方案</span></div>
+    </div>
+
+    <!-- ==================== 分类4：配件与模具（8家）==================== -->
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">45</span><div class="name-wrap"><a class="name" href="http://www.sinoextrude.com/" target="_blank">江苏中装机械科技有限公司</a><br><span class="cat-pill">挤出配件</span></div></div>
+      <div class="desc">专注于双螺杆挤出机核心配件研发生产，提供国内外挤出机厂家标准配件及Coperion等进口品牌配件替换方案，服务于挤出机维修保养</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">双螺杆配件</span><span class="tag">进口替代</span><span class="tag">Coperion兼容</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">46</span><div class="name-wrap"><a class="name" href="https://szjwell.jdzj.com/" target="_blank">苏州杰威尔精密机械有限公司</a><br><span class="cat-pill">螺杆机筒</span></div></div>
+      <div class="desc">专业生产挤出螺杆机筒、辊筒等大型高精度精密零部件，集设计研发生产销售于一体，位于太仓城厢工业园，服务国内外挤出机厂</div>
+      <div class="loc">太仓</div>
+      <div class="tags"><span class="tag">螺杆机筒</span><span class="tag">精密零部件</span><span class="tag">太仓城厢</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">47</span><div class="name-wrap"><a class="name" href="https://www.armord-alloy.com/" target="_blank">苏州艾盾合金材料有限公司</a><br><span class="cat-pill">合金材料</span></div></div>
+      <div class="desc">高新技术企业，研发生产销售高性能合金材料及制品，专业为挤出机行业提供耐腐蚀耐磨损耐高温合金解决方案，应用于螺杆机筒防护</div>
+      <div class="loc">苏州</div>
+      <div class="tags"><span class="tag">合金材料</span><span class="tag">耐磨耐腐蚀</span><span class="tag">螺杆防护</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">48</span><div class="name-wrap"><a class="name" href="http://snrmould.com/" target="_blank">昆山森尼尔模具有限公司</a><br><span class="cat-pill">挤出模具</span></div></div>
+      <div class="desc">专业从事塑料挤出模具及制品，致力于医疗导管模具、管材模具、异型材模具研发设计制造，产品应用于医疗、电子、汽车领域</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">医疗导管模具</span><span class="tag">管材模具</span><span class="tag">异型材模具</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">49</span><div class="name-wrap"><a class="name" href="http://www.yjxmoju.cn/" target="_blank">昆山勇进祥精密模具厂</a><br><span class="cat-pill">挤出模具</span></div></div>
+      <div class="desc">专业塑料挤出模具加工企业，致力于医疗导管模具、管材模具研发设计生产，位于昆山市千灯镇，服务医疗器械及管材生产企业</div>
+      <div class="loc">昆山</div>
+      <div class="tags"><span class="tag">医疗导管</span><span class="tag">千灯镇</span><span class="tag">模具加工</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">50</span><div class="name-wrap"><a class="name" href="http://www.t-flow.cn/" target="_blank">苏州斐乐机械制造有限公司</a><br><span class="cat-pill">挤出模头</span></div></div>
+      <div class="desc">专业的平模头挤出成型系统制造商，生产各类换网器、片板模具、挤出平模头、流延膜模头、精密涂覆模头等产品，服务高端挤出</div>
+      <div class="loc">太仓</div>
+      <div class="tags"><span class="tag">换网器</span><span class="tag">流延膜模头</span><span class="tag">平模头系统</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">51</span><div class="name-wrap"><a class="name" href="https://www.pvc123.com/b-tom360/" target="_blank">张家港市紫东机械科技有限公司</a><br><span class="cat-pill">过滤/造粒部件</span></div></div>
+      <div class="desc">专业研发无丝网过滤器（不停机自动排渣模头）和塑料造粒机核心部件，产品节电环保，广泛应用于PE/PP/PVC/ABS/PA等塑料造粒线</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">无丝网过滤器</span><span class="tag">不停机排渣</span><span class="tag">造粒核心件</span></div>
+    </div>
+
+    <div class="card" data-cat="parts">
+      <div class="card-header"><span class="num">52</span><div class="name-wrap"><a class="name" href="http://www.xindingsj.com/" target="_blank">张家港市新鼎塑业机械有限公司</a><br><span class="cat-pill">管材/型材挤出</span></div></div>
+      <div class="desc">创建于2000年，研制开发生产PE/PVC/PPR管材生产线、型材生产线、板材片材挤出生产线等各种塑料机械，产品出口多个国家</div>
+      <div class="loc">张家港</div>
+      <div class="tags"><span class="tag">PE/PPR管材</span><span class="tag">2000年成立</span><span class="tag">出口多国</span></div>
+    </div>
+
+    <!-- ==================== 分类5：制品加工企业（7家）==================== -->
+
+    <div class="card" data-cat="products">
+      <div class="card-header"><span class="num">53</span><div class="name-wrap"><a class="name" href="https://huapujidian.1688.com/" target="_blank">苏州市华普机械电器有限公司</a><br><span class="cat-pill">塑料制品加工</span></div></div>
+      <div class="desc">始建于1997年（前身华仓塑料），位于苏州吴中区，是一家集塑料挤出、注塑、铝压铸加工为一体的现代化制造企业</div>
+      <div class="loc">苏州 · 吴中区</div>
+      <div class="tags"><span class="tag">塑料挤出</span><span class="tag">注塑加工</span><span class="tag">铝压铸</span></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 汇总表 -->
+<div class="section" id="summary">
+  <h2 class="section-title">汇总表</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>序号</th>
+          <th>企业名称</th>
+          <th>分类</th>
+          <th>地区</th>
+          <th>核心业务</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>苏州金纬机械制造</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>苏州</td><td>挤出生产线/螺杆机筒</td></tr>
+        <tr><td>2</td><td>苏州金韦尔机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>太仓</td><td>板材/片材/流延膜</td></tr>
+        <tr><td>3</td><td>莱斯特瑞兹机械（太仓）</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>太仓</td><td>德国双螺杆挤出机</td></tr>
+        <tr><td>4</td><td>苏州源溯机械制造</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>太仓</td><td>薄膜/发泡板材生产线</td></tr>
+        <tr><td>5</td><td>昆山邦泽塑料机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>昆山</td><td>积木式双螺杆挤出机</td></tr>
+        <tr><td>6</td><td>昆山辉弛智能装备</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>昆山</td><td>片材/板材/EVA内饰</td></tr>
+        <tr><td>7</td><td>昆山市众捷塑料机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>昆山</td><td>各类塑料挤出生产线</td></tr>
+        <tr><td>8</td><td>昆山加一精工机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>昆山</td><td>单/双螺杆挤出机</td></tr>
+        <tr><td>9</td><td>张家港市秦祥机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>管材挤出生产线</td></tr>
+        <tr><td>10</td><td>张家港市华德机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>单双螺杆/管材机组</td></tr>
+        <tr><td>11</td><td>张家港市高盛机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>单双螺杆挤出机</td></tr>
+        <tr><td>12</td><td>张家港市联泰机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>锥形双螺杆挤出机</td></tr>
+        <tr><td>13</td><td>张家港市晨星机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>PVC/PE管材/波纹管</td></tr>
+        <tr><td>14</td><td>张家港市亿利机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>挤出/混合/回收设备</td></tr>
+        <tr><td>15</td><td>张家港市凯润机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>PE/PVC管材/异型材</td></tr>
+        <tr><td>16</td><td>张家港华明机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>单双螺杆/铝塑复合管</td></tr>
+        <tr><td>17</td><td>张家港市港塑机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>管材/型材/回收设备</td></tr>
+        <tr><td>18</td><td>苏州通塑机械制造</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>常熟</td><td>波纹管/给水管生产线</td></tr>
+        <tr><td>19</td><td>常熟市瑞辉机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>常熟</td><td>30年塑料挤出机经验</td></tr>
+        <tr><td>20</td><td>轻工塑机（苏州）</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>苏州</td><td>老牌塑机辅机制造</td></tr>
+        <tr><td>21</td><td>张家港市轩辕机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>单双螺杆/造粒机</td></tr>
+        <tr><td>22</td><td>张家港市帝达机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>片板材/木塑/流延膜</td></tr>
+        <tr><td>23</td><td>张家港奥罗德机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>单双螺杆/PVC型材</td></tr>
+        <tr><td>24</td><td>张家港亿塑机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出辅机</span></td><td>张家港</td><td>塑机辅机/CPVC管材</td></tr>
+        <tr><td>25</td><td>张家港市威达机械</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出辅机</span></td><td>张家港</td><td>挤出辅机/骨干企业</td></tr>
+        <tr><td>26</td><td>张家港市鑫达塑机</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>张家港</td><td>PVC发泡板/SJ系列</td></tr>
+        <tr><td>27</td><td>苏州塑之源机械制造</td><td><span class="cat-tag" style="background:#EDE9FE;color:#5B21B6">挤出主机</span></td><td>太仓</td><td>管材/型材/造粒设备</td></tr>
+        <tr><td>28</td><td>苏州市金顺电工电缆机械</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">线缆挤出</span></td><td>苏州</td><td>电缆挤出生产线</td></tr>
+        <tr><td>29</td><td>联亚智能科技（苏州）</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">橡胶挤出</span></td><td>苏州</td><td>轮胎胎面/冠带挤出</td></tr>
+        <tr><td>30</td><td>苏州中田机械</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">橡胶挤出</span></td><td>张家港</td><td>日本中田橡胶挤出设备</td></tr>
+        <tr><td>31</td><td>江苏星基智能装备</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">线缆挤出</span></td><td>苏州</td><td>线缆挤出/MES系统</td></tr>
+        <tr><td>32</td><td>苏州港阳科技</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">硅胶制品</span></td><td>苏州</td><td>食品级/医用级硅胶挤出</td></tr>
+        <tr><td>33</td><td>玖德隆机械（昆山）</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">橡胶/回收</span></td><td>昆山</td><td>橡胶阻尼片/EVA内饰</td></tr>
+        <tr><td>34</td><td>苏州佳博精密机械</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">精密挤出</span></td><td>苏州</td><td>XPE发泡/PEEK/精密管材</td></tr>
+        <tr><td>35</td><td>苏州恩特欣机械</td><td><span class="cat-tag" style="background:#DBEAFE;color:#1D4ED8">挤出辅机</span></td><td>苏州</td><td>上料机/磨粉机/辅机</td></tr>
+        <tr><td>36</td><td>苏州永志环保科技</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">回收造粒</span></td><td>张家港</td><td>专精特新/薄膜清洗线</td></tr>
+        <tr><td>37</td><td>江苏旷科机械</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">回收造粒</span></td><td>常熟</td><td>25年回收挤出经验</td></tr>
+        <tr><td>38</td><td>苏州宝塑环保科技</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">回收系统</span></td><td>苏州</td><td>废塑料回收处理系统</td></tr>
+        <tr><td>39</td><td>张家港市惠兴机械</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">造粒设备</span></td><td>张家港</td><td>塑料造粒机/固废回收</td></tr>
+        <tr><td>40</td><td>张家港市普瑞塑胶机械</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">造粒设备</span></td><td>张家港</td><td>高新企业/薄膜回收造粒</td></tr>
+        <tr><td>41</td><td>张家港市劲马机械</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">辅机/破碎</span></td><td>张家港</td><td>撕碎机/混合机组/磨粉</td></tr>
+        <tr><td>42</td><td>张家港市塑信达机械</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">高速挤出</span></td><td>张家港</td><td>高速挤出/无尘切割</td></tr>
+        <tr><td>43</td><td>苏州富顺达科技</td><td><span class="cat-tag" style="background:#DCFCE7;color:#15803D">管材/回收</span></td><td>苏州</td><td>管材挤出/清洗回收线</td></tr>
+        <tr><td>44</td><td>江苏中装机械科技</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">挤出配件</span></td><td>苏州</td><td>双螺杆配件/进口替代</td></tr>
+        <tr><td>45</td><td>苏州杰威尔精密机械</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">螺杆机筒</span></td><td>太仓</td><td>螺杆机筒/精密零部件</td></tr>
+        <tr><td>46</td><td>苏州艾盾合金材料</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">合金材料</span></td><td>苏州</td><td>耐磨合金/螺杆防护</td></tr>
+        <tr><td>47</td><td>昆山森尼尔模具</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">挤出模具</span></td><td>昆山</td><td>医疗导管/管材模具</td></tr>
+        <tr><td>48</td><td>昆山勇进祥精密模具</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">挤出模具</span></td><td>昆山</td><td>医疗导管模具加工</td></tr>
+        <tr><td>49</td><td>苏州斐乐机械制造</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">挤出模头</span></td><td>太仓</td><td>换网器/流延膜模头</td></tr>
+        <tr><td>50</td><td>张家港市紫东机械科技</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">过滤部件</span></td><td>张家港</td><td>无丝网过滤器/造粒部件</td></tr>
+        <tr><td>51</td><td>张家港市新鼎塑业机械</td><td><span class="cat-tag" style="background:#FEF3C7;color:#D97706">管材/型材</span></td><td>张家港</td><td>PE/PPR管材生产线</td></tr>
+        <tr><td>52</td><td>苏州塑之源机械制造</td><td><span class="cat-tag" style="background:#FEE2E2;color:#DC2626">制品加工</span></td><td>太仓</td><td>管材/型材挤出加工</td></tr>
+        <tr><td>53</td><td>苏州市华普机械电器</td><td><span class="cat-tag" style="background:#FEE2E2;color:#DC2626">制品加工</span></td><td>苏州</td><td>塑料挤出/注塑/铝压铸</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>苏州塑料挤出机行业 Top 53 | 覆盖苏州、昆山、张家港、常熟、太仓 | 5大分类 | 2026-05-19</p>
+  <p style="margin-top:6px">本报告为市场调研参考，企业信息来源于公开渠道，仅供参考。张家港是中国重要的塑料机械产业集聚地。</p>
+</div>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" title="返回顶部">↑</button>
+
+<script>
+// Filter buttons
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => { b.classList.remove('active'); b.style.borderBottomColor = 'transparent'; });
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    const catColors = { extruder:'#5B21B6', rubber:'#5B21B6', recycle:'#5B21B6', parts:'#5B21B6', products:'#5B21B6', all:'#5B21B6' };
+    btn.style.borderBottomColor = catColors[filter] || '#5B21B6';
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.cat === filter) {
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+    document.getElementById('searchInput').value = '';
+  });
+});
+
+// Search
+document.getElementById('searchInput').addEventListener('input', function() {
+  const q = this.value.toLowerCase().trim();
+  if (!q) {
+    cards.forEach(c => c.classList.remove('hidden'));
+    return;
+  }
+  cards.forEach(card => {
+    const text = card.textContent.toLowerCase();
+    card.classList.toggle('hidden', !text.includes(q));
+  });
+});
+
+// Back to top
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll', () => {
+  backTop.classList.toggle('show', window.scrollY > 400);
+});
+backTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Anchor highlight
+const sections = document.querySelectorAll('.section[id]');
+const anchorLinks = document.querySelectorAll('.nav .anchors a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      anchorLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.nav .anchors a[data-section="${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-100px 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
